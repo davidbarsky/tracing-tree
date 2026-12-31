@@ -381,7 +381,7 @@ where
                     self.styled(Style::new().fg(Color::Green).bold(), "{") // Style::new().fg(Color::Green).dimmed().paint("{")
                 )
                 .unwrap();
-            } else {
+            } else if !data.kvs.is_empty() {
                 write!(current_buf, " ").unwrap();
             }
             self.print_kvs(&mut current_buf, data.kvs.iter().map(|(k, v)| (*k, v)))
